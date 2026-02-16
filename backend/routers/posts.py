@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List
-from .. import models, database, schemas
-from ..routers.auth import get_db, oauth2_scheme, get_current_user
-from ..utils import auth
+import models, database, schemas
+from routers.auth import get_db, oauth2_scheme, get_current_user
+from utils import auth
 from jose import jwt
 
 router = APIRouter(

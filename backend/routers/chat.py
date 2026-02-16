@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status, WebSocket, WebSocketDisconnect
 from sqlalchemy.orm import Session
 from typing import List, Dict
-from .. import models, database, schemas
-from ..routers.auth import get_db, oauth2_scheme, get_current_user
-from ..utils import auth
+import models, database, schemas
+from routers.auth import get_db, oauth2_scheme, get_current_user
+from utils import auth
 from jose import jwt
 import json
 from datetime import datetime
@@ -113,7 +113,7 @@ async def websocket_endpoint(websocket: WebSocket, chat_id: int, token: str, db:
             await manager.broadcast(msg_data, chat_id)
 
             # Check for System Bot Response
-            from ..services.system_bots import system_bot_service
+            from services.system_bots import system_bot_service
             bot_resp = system_bot_service.process_message(db, new_msg, chat_id)
             if bot_resp:
                 bot_msg_data = {

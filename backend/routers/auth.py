@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from .. import models, database
-from ..utils import auth
+import models, database
+from utils import auth
 from datetime import timedelta
 from jose import jwt
 
